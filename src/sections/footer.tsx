@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowUpRight, Facebook, Linkedin, MessageCircle } from "lucide-react";
-
 const navigation = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },

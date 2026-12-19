@@ -113,17 +113,36 @@ export default function About() {
                   BDS, Amoud University
                 </p>
               </div>
-              <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-4">
-                <Stethoscope
-                  aria-hidden="true"
-                  className="size-4 text-emerald-800"
-                />
-                <p className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">
-                  Clinical practice
+              <div className="rounded-2xl border border-emerald-900/10 bg-gradient-to-br from-emerald-50 to-zinc-50 p-4">
+                <div className="flex items-center gap-2">
+                  <Stethoscope
+                    aria-hidden="true"
+                    className="size-4 text-emerald-800"
+                  />
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">
+                    Clinical practice
+                  </p>
+                </div>
+                <p className="mt-2 font-serif text-lg text-zinc-800">
+                  Experience across four cities
                 </p>
-                <p className="mt-1 font-serif text-lg text-zinc-800">
-                  Qardho · 2024 &nbsp;|&nbsp; Garowe · 2025–2026
-                </p>
+                <ul
+                  aria-label="Clinical practice locations"
+                  className="mt-3 flex flex-wrap gap-2"
+                >
+                  {["Borama", "Qardho", "Garowe", "Galkayo"].map((city) => (
+                    <li
+                      key={city}
+                      className="inline-flex items-center gap-1 rounded-full border border-emerald-900/10 bg-white/80 px-3 py-1.5 text-sm font-medium text-zinc-700"
+                    >
+                      <MapPin
+                        aria-hidden="true"
+                        className="size-2.5 text-emerald-800"
+                      />
+                      {city}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </motion.div>
