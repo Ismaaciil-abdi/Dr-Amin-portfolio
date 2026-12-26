@@ -39,9 +39,9 @@ export default function MyWork() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, delay: index * 0.12 }}
-          className="group grid overflow-hidden rounded-[1.5rem] border border-zinc-200 bg-[#f8f8f6] shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-zinc-900/5 md:grid-cols-[0.92fr_1.08fr]"
+          className="group grid overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.045] shadow-sm shadow-black/10 transition-all duration-300 hover:border-white/20 hover:bg-white/[0.07] hover:shadow-xl hover:shadow-black/20 md:grid-cols-[0.92fr_1.08fr]"
         >
-          <div className="relative min-h-64 overflow-hidden bg-zinc-200 md:min-h-full">
+          <div className="relative min-h-64 overflow-hidden bg-white/5 md:min-h-full">
             <Image
               className="object-cover transition-transform duration-500 group-hover:scale-105"
               placeholder="blur"
@@ -52,18 +52,18 @@ export default function MyWork() {
             />
           </div>
           <div className="flex flex-col p-7 sm:p-9">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-800">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-300">
               Case study {study.number}
             </p>
-            <h3 className="mt-4 font-serif text-2xl leading-tight text-zinc-900 sm:text-3xl">
+            <h3 className="mt-4 font-serif text-2xl leading-tight text-white sm:text-3xl">
               {study.title}
             </h3>
-            <p className="mt-4 text-sm leading-6 text-zinc-600 sm:text-base">
+            <p className="mt-4 text-sm leading-6 text-zinc-300 sm:text-base">
               {study.description}
             </p>
             <Link
               href={study.href}
-              className="mt-7 inline-flex w-fit items-center gap-2 text-sm font-semibold text-zinc-900 transition-colors hover:text-emerald-800"
+              className="mt-7 inline-flex w-fit items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-emerald-300"
             >
               Explore the case{" "}
               <ArrowUpRight aria-hidden="true" className="size-4" />

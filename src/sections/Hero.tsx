@@ -2,8 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import type { MouseEvent } from "react";
 import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
-import { motion } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "framer-motion";
 import drAminImage from "@/assets/dr-amin.jpeg";
 
 const riseIn = {
@@ -29,9 +35,41 @@ function ToothIcon({ className }: { className?: string }) {
 }
 
 export default function Hero() {
+  const reduceMotion = useReducedMotion();
+  const pointerX = useSpring(useMotionValue(-500), {
+    stiffness: 110,
+    damping: 24,
+    mass: 0.45,
+  });
+  const pointerY = useSpring(useMotionValue(-500), {
+    stiffness: 110,
+    damping: 24,
+    mass: 0.45,
+  });
+  const spotlightOpacity = useMotionValue(0);
+
+  const moveSpotlight = (event: MouseEvent<HTMLElement>) => {
+    if (reduceMotion) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    pointerX.set(event.clientX - bounds.left);
+    pointerY.set(event.clientY - bounds.top);
+    spotlightOpacity.set(1);
+  };
+
+  const hideSpotlight = () => spotlightOpacity.set(0);
+
   return (
-    <section className="relative isolate overflow-hidden bg-[#f8f8f6] pb-14 pt-32 sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-44">
+    <section
+      onMouseMove={moveSpotlight}
+      onMouseLeave={hideSpotlight}
+      className="relative isolate overflow-hidden bg-[#f8f8f6] pb-14 pt-32 sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-44"
+    >
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_78%_28%,rgba(217,229,222,0.8),transparent_23rem),radial-gradient(circle_at_10%_88%,rgba(235,226,207,0.78),transparent_27rem)]" />
+      <motion.div
+        aria-hidden="true"
+        style={{ x: pointerX, y: pointerY, opacity: spotlightOpacity }}
+        className="pointer-events-none absolute left-0 top-0 -z-10 -ml-48 -mt-48 size-96 rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.16)_0%,rgba(16,185,129,0.07)_38%,transparent_72%)] blur-xl"
+      />
       <div className="absolute left-1/2 top-0 -z-10 h-full w-px bg-zinc-200/70" />
       <div className="absolute left-[8%] top-28 -z-10 size-36 rounded-full border border-zinc-300/70 sm:size-52" />
       <div className="absolute right-[6%] top-20 -z-10 size-20 rounded-full border border-zinc-300/70 sm:size-32" />
